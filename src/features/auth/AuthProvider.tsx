@@ -34,11 +34,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await loadProfile(data.session);
       setLoading(false);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
       // Defer DB calls out of the auth callback (recommended by supabase-js).
       setTimeout(() => { void loadProfile(s); }, 0);
-      if (!s) queryClient.clear();
+      // Only wipe cached private data on an actual sign-out. Clearing on the
+      // initial anonymous event would orphan queries already mounted (header, footer).
+      if (event === "SIGNED_OUT") queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "settings" && q.queryKey[0] !== "products" && q.queryKey[0] !== "categories" });
     });
     return () => { active = false; sub.subscription.unsubscribe(); };
   }, [loadProfile]);
@@ -46,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthState>(() => ({
     session, user: session?.user ?? null, profile, loading,
     refreshProfile: () => loadProfile(session),
-    signOut: async () => { await supabase.auth.signOut(); queryClient.clear(); },
+    signOut: async () => { await supabase.auth.signOut(); },
   }), [session, profile, loading, loadProfile]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
