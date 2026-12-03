@@ -78,7 +78,7 @@ export function LazySusan({ products, currency }: { products: Product[]; currenc
                   onClick={(e) => { if (justDragged.current) e.preventDefault(); }}
                   tabIndex={i === front ? 0 : -1} aria-label={`${p.name}, ${money(p.price, currency)}`}>
                   <span className="susan__plate">
-                    {src ? <img src={src} alt="" draggable={false} loading={i < 4 ? "eager" : "lazy"} /> : <span className="susan__empty">{p.name}</span>}
+                    {src ? <img src={src} alt="" draggable={false} loading="eager" /> : <span className="susan__empty">{p.name}</span>}
                   </span>
                 </Link>
               );
