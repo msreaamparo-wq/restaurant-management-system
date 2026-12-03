@@ -16,11 +16,20 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
+  // On the home page the bar floats transparent over the film until you scroll.
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const over = loc.pathname === "/" && atTop && !open;
   const logo = publicImageUrl(s?.logo_path, "restaurant-assets");
   const isCustomer = profile?.role === "customer";
 
   return (
-    <header className="site-head">
+    <header className={`site-head ${over ? "site-head--over" : ""}`}>
       <div className="wrap site-head__bar">
         <Link to="/" className="brand">
           {logo && <img src={logo} alt="" />}

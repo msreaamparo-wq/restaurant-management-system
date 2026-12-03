@@ -416,3 +416,91 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .tilt .tilt__front { width: 72%; height: 74%; left: 0; bottom: 0; transform: translateZ(50px); }
 .split .tilt img { aspect-ratio: auto; }
 .tilt .tilt__back, .tilt .tilt__front { aspect-ratio: auto; }
+
+/* ===================================================================
+   Landing page v3: the kitchen film (after Caldera's chaptered story)
+   =================================================================== */
+:root { --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; --leaf: #e2e8da; --cocoa-deep: #1d1611; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.025em; }
+
+/* Header floats over the film on the home page */
+.site-head { transition: background-color .3s, border-color .3s, color .3s; }
+.site-head--over { background: transparent; backdrop-filter: none; border-bottom-color: transparent; color: var(--ivory); }
+.site-head--over .nav a { color: rgba(250,246,238,.85); }
+.site-head--over .nav a:hover, .site-head--over .nav a.active { color: var(--ivory); }
+.site-head--over .icon-btn { background: rgba(250,246,238,.08); border-color: rgba(250,246,238,.3); color: var(--ivory); }
+.site-head--over .btn--primary { background: var(--ivory); color: var(--ink); }
+
+/* The film */
+.film { position: relative; margin-top: -64px; height: 100svh; min-height: 600px; max-height: 980px; color: var(--ivory); overflow: hidden; background: var(--cocoa-deep); display: flex; flex-direction: column; justify-content: flex-end; }
+.film__stage { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 45%; }
+.film__camera { position: absolute; inset: -4%; transform-style: preserve-3d; transform: rotateY(var(--lx, 0deg)) rotateX(var(--ly, 0deg)); transition: transform .6s var(--ease); }
+.film__scene { position: absolute; inset: 0; transition: transform 1.6s cubic-bezier(.6,.02,.2,1), opacity 1.2s ease; will-change: transform, opacity; }
+.film__img { width: 100%; height: 100%; object-fit: cover; }
+.film__scene.is-current .film__img { animation: film-drift 14s ease-out both; }
+@keyframes film-drift { from { transform: scale(1.0); } to { transform: scale(1.08); } }
+.film__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20,14,10,.55) 0%, rgba(20,14,10,.05) 28%, rgba(20,14,10,.2) 55%, rgba(20,14,10,.88) 100%); }
+.film__copy { position: relative; z-index: 2; text-align: center; padding-bottom: 2.5rem; }
+.film__title { font-size: clamp(2.4rem, 6.2vw, 5rem); font-weight: 500; line-height: 1.02; margin: 0 auto .4em; max-width: 16ch; animation: film-title .9s var(--ease) both; }
+@keyframes film-title { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.film__line { max-width: 46ch; margin: 0 auto 1.6rem; font-size: var(--step-1); color: #eadfcd; }
+.film__actions { justify-content: center; }
+.film__ghost { color: var(--ivory); border-color: rgba(250,246,238,.45); }
+.film__ghost:hover { border-color: var(--ivory); }
+.film__skip { color: #eadfcd; }
+.film__rail { position: relative; z-index: 2; display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 2.5rem; padding-bottom: 1.6rem; }
+.film__now { font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1; min-width: 5ch; }
+.film__rail ol { list-style: none; margin: 0; padding: 0 0 .5rem; display: flex; justify-content: space-between; gap: .5rem; }
+.film__rail button { background: none; border: 0; padding: .3rem 0; color: rgba(250,246,238,.62); font: 600 var(--step--1) var(--sans); cursor: pointer; }
+.film__rail button:hover { color: var(--ivory); }
+.film__rail button.is-past { color: rgba(250,246,238,.85); }
+.film__rail button.is-on { color: #e2c27e; }
+.film__progress { grid-column: 2; height: 1px; background: rgba(250,246,238,.25); }
+.film__progress span { display: block; height: 100%; background: #e2c27e; transition: width 1.2s var(--ease); }
+@media (max-width: 760px) {
+  .film { max-height: none; }
+  .film__rail { grid-template-columns: 1fr; row-gap: .5rem; }
+  .film__rail ol { overflow-x: auto; justify-content: flex-start; gap: 1.1rem; scrollbar-width: none; }
+  .film__progress { grid-column: 1; }
+  .film__copy { padding-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__scene { transition: opacity .3s; }
+  .film__scene.is-current .film__img, .film__title { animation: none; }
+}
+
+/* Chapters below the film */
+.chapter { padding: clamp(4rem, 9vw, 7rem) 0; }
+.chapter--mint { background: var(--leaf); }
+.chapter--paper { background: var(--paper); }
+.chapter--dark { background: var(--cocoa-deep); color: var(--ivory); }
+.chapter__head { text-align: center; margin: 0 auto 2.5rem; max-width: 40ch; }
+.chapter__head--left { text-align: left; margin-left: 0; }
+.chapter__head h2, .chapter h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; margin-bottom: .35em; }
+.chapter__head p { color: var(--ink-2); font-size: var(--step-1); margin: 0; }
+.chapter__lede { font-size: var(--step-1); color: #d8cbb6; max-width: 38ch; }
+.chapter__lede--ink { color: var(--ink-2); }
+.chapter__status { display: flex; align-items: center; gap: .5rem; margin-top: 1.5rem; color: #a99a85; font-size: var(--step--1); }
+.table-split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; align-items: center; }
+@media (max-width: 900px) { .table-split { grid-template-columns: 1fr; } }
+
+/* Before / after */
+.ba { position: relative; aspect-ratio: 16 / 8; border-radius: 10px; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; box-shadow: 0 30px 60px rgba(42,32,26,.18); }
+.ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba__before { position: absolute; inset: 0; }
+.ba__handle { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ivory); transform: translateX(-1px); outline: none; }
+.ba__handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%;
+  background: #e2c27e; color: var(--ink); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.ba__handle:focus-visible span { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.ba__tag { position: absolute; bottom: 1rem; padding: .3rem .7rem; border-radius: 999px; background: rgba(29,22,17,.7); color: var(--ivory); font-size: var(--step--1); font-weight: 600; }
+.ba__tag--l { left: 1rem; } .ba__tag--r { right: 1rem; }
+@media (max-width: 640px) { .ba { aspect-ratio: 4 / 4.2; } }
+
+/* Lazy Susan now lives in a dark chapter rather than the hero */
+.chapter--dark .susan__price { color: #e2c27e; }
+
+/* Opening hours list */
+.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .2rem 1.5rem; margin: 1.25rem 0 1.5rem; font-size: var(--step--1); }
+.hours div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .35rem 0; }
+.hours dt { font-weight: 600; } .hours dd { margin: 0; color: var(--ink-2); }
