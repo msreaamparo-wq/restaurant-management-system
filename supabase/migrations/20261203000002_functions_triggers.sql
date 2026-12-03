@@ -81,6 +81,12 @@ create trigger on_auth_user_created_restaurant
   after insert on auth.users
   for each row execute function private.handle_new_user();
 
+-- Accounts that already exist (e.g. a Supabase project shared with other apps) get a CUSTOMER profile too.
+insert into public.profiles (id, email, full_name, role)
+select u.id, u.email, left(coalesce(u.raw_user_meta_data ->> 'full_name', ''), 120), 'customer'
+from auth.users u
+on conflict (id) do nothing;
+
 -- ---------- Guard: protected profile columns ----------
 -- Even if a grant is misconfigured, non-admins cannot change role/is_active.
 create or replace function private.guard_profile_update()
