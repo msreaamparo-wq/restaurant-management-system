@@ -60,7 +60,8 @@ export function KitchenFilm({ heroOverride, restaurantName, orderLabel, showRese
             return (
               <div key={c.key} className={`film__scene ${d === 0 ? "is-current" : ""}`} aria-hidden={d !== 0}
                 style={{
-                  transform: `translateZ(${d > 0 ? -520 * d : 420 * -d}px)`,
+                  transform: `translateZ(${d > 0 ? -520 * Math.min(d, 2) : d < 0 ? 300 : 0}px)`,
+                  visibility: d < -1 || d > 2 ? "hidden" : "visible",
                   opacity: d < 0 ? 0 : d === 0 ? 1 : d === 1 ? 0.35 : 0,
                   zIndex: 10 - Math.abs(d),
                 }}>

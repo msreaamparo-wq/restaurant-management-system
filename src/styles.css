@@ -510,3 +510,4 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   linear-gradient(180deg, rgba(20,14,10,.6) 0%, rgba(20,14,10,.15) 30%, rgba(20,14,10,.35) 55%, rgba(20,14,10,.92) 100%); }
 .film__title, .film__line { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 .film__stage { z-index: 0; }
+.film { contain: paint; overflow-anchor: none; }
